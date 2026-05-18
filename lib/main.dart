@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'services/api_service.dart';
 import 'models/user_model.dart';
-import 'user_details_screen.dart'; // Import the new details screen
+import 'user_details_screen.dart'; 
 
 void main() {
   runApp(const UserListApp());
@@ -38,7 +38,7 @@ class _UserListScreenState extends State<UserListScreen> {
   @override
   void initState() {
     super.initState();
-    // Fetch the list of users from the server on startup
+    // Fetch the list of users from the server once on startup
     futureUsers = apiService.fetchUsers();
   }
 
@@ -103,12 +103,12 @@ class _UserListScreenState extends State<UserListScreen> {
                   margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   elevation: 1,
                   child: ListTile(
-                    // Navigation Action: Triggers when the user taps the card row
+                    // UPDATED NAVIGATION ACTION: Passing the entire pre-loaded 'user' object directly
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => UserDetailsScreen(userId: user.id),
+                          builder: (context) => UserDetailsScreen(user: user),
                         ),
                       );
                     },

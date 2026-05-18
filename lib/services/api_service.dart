@@ -5,6 +5,7 @@ import '../models/user_model.dart';
 class ApiService {
   final String baseUrl = "https://jsonplaceholder.typicode.com/users";
 
+  // We ONLY need this single API call now!
   Future<List<User>> fetchUsers() async {
     try {
       final response = await http.get(Uri.parse(baseUrl));
@@ -16,21 +17,6 @@ class ApiService {
       }
     } catch (e) {
       throw Exception("Check your internet connection");
-    }
-  }
-
-  Future<User> fetchSingleUser(int id) async {
-    try {
-      final response = await http.get(Uri.parse('$baseUrl/$id'));
-      
-      if (response.statusCode == 200) {
-        Map<String, dynamic> body = jsonDecode(response.body);
-        return User.fromJson(body); // Converts the single JSON map to a User object
-      } else {
-        throw Exception("Server couldn't find user profile");
-      }
-    } catch (e) {
-      throw Exception("Failed to load user profile details");
     }
   }
 }

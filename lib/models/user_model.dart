@@ -27,7 +27,7 @@ factory User.fromJson(Map<String,dynamic> json){
   return User(
     id:json['id']??0,
     name:json['name']??'No Name',
-    username:json['uisername']??'No Username',
+    username:json['username']??'No Username',
     email: json['email'] ?? 'No Email',
       phone: json['phone'] ?? 'No Phone',
       website: json['website'] ?? 'No Website',
